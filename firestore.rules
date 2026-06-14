@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// ──────────────────────────────────────────────────────────────
+// Firestore Security Rules — Demo Welfare Community App
+//
+// NOTE: This app does NOT use Firebase Authentication — the
+// "Admin" check (5-tap logo + password) is done on the client
+// side only. These rules are intentionally OPEN so the app
+// works out of the box (anyone can read/write data).
+//
+// ⚠️ For production use with real sensitive data (phone numbers,
+// donations etc.), it is strongly recommended to add Firebase
+// Authentication and restrict "admin only" writes (e.g. deleting
+// members, approving donations, changing settings) to signed-in
+// admin accounts only.
+// ──────────────────────────────────────────────────────────────
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Members (registration data)
+    match /members/{memberId} {
+      allow read, write: if true;
+    }
+
+    // News / announcements
+    match /news/{newsId} {
+      allow read, write: if true;
+    }
+
+    // Donations
+    match /donations/{donationId} {
+      allow read, write: if true;
+    }
+
+    // Expenses
+    match /expenses/{expenseId} {
+      allow read, write: if true;
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow read, write: if true;
+    }
+
+    // Thank-you / acknowledgement posts
+    match /acknowledgements/{ackId} {
+      allow read, write: if true;
+    }
+
+    // App settings (admin password hash, logo URL, flash announcement)
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+  }
+}

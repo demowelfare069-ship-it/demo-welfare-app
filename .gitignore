@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+
+# production build
+/build
+
+# environment variables (contains secrets)
+.env
+.env.local
+.env.*.local
+
+# capacitor / android
+/android
+/ios
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# misc
+.DS_Store

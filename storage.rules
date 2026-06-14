@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// ──────────────────────────────────────────────────────────────
+// Firebase Storage Rules — Demo Welfare Community App
+//
+// Same note as firestore.rules: no Firebase Authentication is
+// used, so these rules are open to allow image uploads (news /
+// announcement images, logo) from the app.
+//
+// ⚠️ Limit is set to 5MB per file to avoid abuse. For stronger
+// production security, add Firebase Authentication and restrict
+// writes to admin accounts.
+// ──────────────────────────────────────────────────────────────
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.resource.size < 5 * 1024 * 1024;
+    }
+  }
+}
